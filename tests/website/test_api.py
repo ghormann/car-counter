@@ -110,3 +110,12 @@ def test_images_timestamp_eastern_daylight(client, image_root):
     r = client.get("/api/images?camera=cam1&year=2024&month=07&day=04")
     # 02:00 UTC == 22:00 EDT on the previous day (UTC-4)
     assert r.json()["images"][0]["timestamp"] == "2024-07-03 22:00:00 EDT"
+
+
+def test_sibling_dir_with_shared_prefix_rejected(client, image_root):
+    # A folder beside IMAGE_ROOT whose name starts with the same text
+    # (e.g. /data and /data_old) must not be reachable.
+    sibling = image_root.parent / (image_root.name + "_secret")
+    (sibling / "2024").mkdir(parents=True)
+    r = client.get(f"/api/years?camera=../{sibling.name}")
+    assert r.status_code == 400

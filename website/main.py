@@ -17,7 +17,7 @@ app = FastAPI()
 
 def _safe_resolve(path: Path) -> Path:
     resolved = path.resolve()
-    if not str(resolved).startswith(str(IMAGE_ROOT.resolve())):
+    if not resolved.is_relative_to(IMAGE_ROOT.resolve()):
         raise HTTPException(status_code=400, detail="Invalid path")
     return resolved
 
