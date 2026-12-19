@@ -45,7 +45,10 @@ async function loadCameras() {
     populate(selCamera, cameras, cameras[0]);
     await loadYears();
   } catch (e) {
-    grid.innerHTML = `<p style="color:#e74c3c;padding:16px">Error loading cameras: ${e.message}</p>`;
+    const msg = document.createElement('p');
+    msg.style.cssText = 'color:#e74c3c;padding:16px';
+    msg.textContent = `Error loading cameras: ${e.message}`;
+    grid.replaceChildren(msg);
   }
 }
 
